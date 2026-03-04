@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<robot name="inspire_hand_right">
+
+  <!-- RH56DFTP Inspire Hand Right -->
+  <!-- Joint parameters from SolidWorks URDF export -->
+  <!-- 13 Links, 12 Revolute Joints (6 actuated, 6 mimic) -->
+
+  <!-- ==================== LINKS ==================== -->
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://inspire_hand_viz/meshes/right/full_assembly.stl"/>
+      </geometry>
+      <material name="hand_material">
+        <color rgba="0.8 0.8 0.8 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Finger links - no mesh until parts are classified -->
+  <link name="right_thumb_1"/>
+  <link name="right_thumb_2"/>
+  <link name="right_thumb_3"/>
+  <link name="right_thumb_4"/>
+  <link name="right_index_1"/>
+  <link name="right_index_2"/>
+  <link name="right_middle_1"/>
+  <link name="right_middle_2"/>
+  <link name="right_ring_1"/>
+  <link name="right_ring_2"/>
+  <link name="right_little_1"/>
+  <link name="right_little_2"/>
+
+  <!-- ==================== JOINTS ==================== -->
+  <!-- Joint parameters from SolidWorks URDF (inspire_hand_485_ros2) -->
+
+  <!-- Thumb joints -->
+  <joint name="right_thumb_1_joint" type="revolute">
+    <origin xyz="0.0169600000000007 0.020450000002209 0.0663500000000002" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_thumb_1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.246165" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_thumb_2_joint" type="revolute">
+    <origin xyz="0.0107353075101483 0.00900017625730479 -0.00649999999999998" rpy="1.57079632679489 0 1.30550628049177"/>
+    <parent link="right_thumb_1"/>
+    <child link="right_thumb_2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.48" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_thumb_3_joint" type="revolute">
+    <origin xyz="0.0376167925538582 0.0414855421501229 -0.000800000000000356" rpy="0 0 0"/>
+    <parent link="right_thumb_2"/>
+    <child link="right_thumb_3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.3578" effort="50" velocity="1"/>
+    <mimic joint="right_thumb_2_joint" multiplier="1.1425" offset="0"/>
+  </joint>
+
+  <joint name="right_thumb_4_joint" type="revolute">
+    <origin xyz="0.0149571022375899 0.0170124132550165 -0.00120000000000001" rpy="0 0 0"/>
+    <parent link="right_thumb_3"/>
+    <child link="right_thumb_4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0" upper="0.2775" effort="50" velocity="1"/>
+    <mimic joint="right_thumb_3_joint" multiplier="0.7508" offset="0"/>
+  </joint>
+
+  <!-- Index finger joints -->
+  <joint name="right_index_1_joint" type="revolute">
+    <origin xyz="-0.000285333323388565 0.0202750317161709 0.136945958498439" rpy="1.53588974175501 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_index_1"/>
+    <axis xyz="0 -0.0697564737441209 -0.997564050259825"/>
+    <limit lower="0" upper="1.333" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_index_2_joint" type="revolute">
+    <origin xyz="0.0080992697963248 0.0310949249595195 -0.001" rpy="0 0 0"/>
+    <parent link="right_index_1"/>
+    <child link="right_index_2"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.527" effort="50" velocity="1"/>
+    <mimic joint="right_index_1_joint" multiplier="1.1169" offset="0"/>
+  </joint>
+
+  <!-- Middle finger joints -->
+  <joint name="right_middle_1_joint" type="revolute">
+    <origin xyz="-0.000285333314556269 0.00295000000023597 0.137100000000016" rpy="1.5707963267792 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_middle_1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.333" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_middle_2_joint" type="revolute">
+    <origin xyz="0.00809959893697584 0.0310948392266618 0.00100000000000044" rpy="0 0 0"/>
+    <parent link="right_middle_1"/>
+    <child link="right_middle_2"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.527" effort="50" velocity="1"/>
+    <mimic joint="right_middle_1_joint" multiplier="1.1169" offset="0"/>
+  </joint>
+
+  <!-- Ring finger joints -->
+  <joint name="right_ring_1_joint" type="revolute">
+    <origin xyz="-0.000285333323395365 -0.0182707111726564 0.136282456905841" rpy="1.62315620435472 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_ring_1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.333" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_ring_2_joint" type="revolute">
+    <origin xyz="0.00809885846186154 0.0310950320965672 -0.001" rpy="0 0 0"/>
+    <parent link="right_ring_1"/>
+    <child link="right_ring_2"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.527" effort="50" velocity="1"/>
+    <mimic joint="right_ring_1_joint" multiplier="1.1169" offset="0"/>
+  </joint>
+
+  <!-- Little finger joints -->
+  <joint name="right_little_1_joint" type="revolute">
+    <origin xyz="-0.000285333323391146 -0.0374222941312603 0.134460099927073" rpy="1.67551608191454 0 0"/>
+    <parent link="base_link"/>
+    <child link="right_little_1"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.333" effort="50" velocity="1"/>
+  </joint>
+
+  <joint name="right_little_2_joint" type="revolute">
+    <origin xyz="0.0080966 0.031096 -0.001" rpy="0 0 0"/>
+    <parent link="right_little_1"/>
+    <child link="right_little_2"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.527" effort="50" velocity="1"/>
+    <mimic joint="right_little_1_joint" multiplier="1.1169" offset="0"/>
+  </joint>
+
+</robot>
